@@ -227,6 +227,7 @@ nav{top:var(--bh)}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media(max-width:540px){.order-box{padding:22px 14px}.webdeal b{font-size:1.15rem}.price-row{flex-wrap:wrap;gap:6px 12px}.pbody .price-now{font-size:1.9rem}.orow{grid-template-columns:1fr}.prod-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+#oform{scroll-margin-top:110px}
 </style>
 </head>
 <body>
@@ -373,8 +374,11 @@ document.addEventListener("click",e=>{
   const t=e.target.closest(".pthumbs button");
   if(t){$("#pm"+t.dataset.p).src=IMG[t.dataset.k];t.parentNode.querySelectorAll("button").forEach(b=>b.removeAttribute("aria-current"));t.setAttribute("aria-current","true");return}
   const o=e.target.closest("[data-order]");
-  if(o){$("#op-prod").value=o.dataset.order;total();$("#order").scrollIntoView({behavior:"smooth"})}
+  if(o){$("#op-prod").value=o.dataset.order;total();goForm();return}
+  const l=e.target.closest('a[href="#order"]');
+  if(l){e.preventDefault();goForm()}
 });
+function goForm(){const f=$("#oform");if(f&&!f.hidden)f.scrollIntoView({behavior:"smooth",block:"start"});else $("#order").scrollIntoView({behavior:"smooth"})}
 
 /* ============ ORDER ============ */
 const cur=()=>PRODUCTS[+$("#op-prod").value];
