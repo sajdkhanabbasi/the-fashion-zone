@@ -187,7 +187,7 @@ footer{background:var(--rich);border-top:1px solid var(--border);padding:48px 32
 .wa-note{font-size:.8rem;color:rgba(255,255,255,.65);text-align:center;margin:-4px 0 14px;line-height:1.6}
 :root{--bh:41px}
 .timer-banner{position:fixed;top:0;left:0;right:0;z-index:101}
-nav{top:var(--bh)}
+nav{top:var(--bh)}.timer-banner{transition:transform .3s}body.bh-up .timer-banner{transform:translateY(-100%)}body.bh-up nav{top:0}body.bh-up .mobile-menu{top:72px}
 .hero{padding-top:calc(120px + var(--bh))}
 .mobile-menu{top:calc(72px + var(--bh))}
 .timer-banner{background:var(--gold)}.timer-banner p,.timer-banner span{color:var(--black)}
@@ -420,7 +420,7 @@ $("#mailBtn").href="mailto:"+EMAIL+"?subject=Sunglasses order&body=Name:%0AAddre
 $("#fMail").href="mailto:"+EMAIL;$("#fMail").textContent=EMAIL;
 const tb=document.querySelector(".timer-banner"),setBh=()=>document.documentElement.style.setProperty("--bh",tb.offsetHeight+"px");setBh();addEventListener("resize",setBh);
 window.addEventListener("load",()=>{setBh();setTimeout(()=>$("#loader").classList.add("hide"),900)});
-const nav=$("#navbar");addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40),{passive:true});
+const nav=$("#navbar");addEventListener("scroll",()=>{nav.classList.toggle("scrolled",scrollY>40);document.body.classList.toggle("bh-up",scrollY>80)},{passive:true});
 const mm=$("#mobileMenu"),tg=()=>mm.classList.toggle("open");
 $("#burger").addEventListener("click",tg);$("#burger").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tg()}});
 mm.addEventListener("click",e=>{if(e.target.closest("a"))mm.classList.remove("open")});
