@@ -122,6 +122,11 @@ nav.scrolled{background:rgba(10,10,10,0.97);backdrop-filter:blur(20px);border-bo
 .ostep-num{width:32px;height:32px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--gold);flex-shrink:0}
 .wa-order-btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;padding:16px;background:#25D366;color:var(--white);font-weight:700;font-size:1rem;letter-spacing:0.04em;text-decoration:none;border-radius:4px;transition:opacity 0.2s;margin-bottom:14px}
 .wa-order-btn:hover{opacity:0.88}
+.btn-wa{background:#25D366;color:#fff;padding:14px 26px;font-weight:700;font-size:0.95rem;text-decoration:none;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.2s}
+.btn-wa:hover{opacity:0.88}
+.wa-float-label{font-size:0.95rem;font-weight:700;color:#fff;margin-left:8px;font-family:inherit}
+.wa-float{width:auto!important;padding:0 22px;border-radius:30px!important;height:56px}
+@media(max-width:600px){.btn-wa{width:100%}.wa-float{bottom:18px;right:18px;padding:0 18px}}
 .email-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:13px;background:transparent;border:1px solid var(--border);color:var(--white);font-size:0.85rem;text-decoration:none;border-radius:4px;transition:all 0.2s}
 .email-btn:hover{border-color:var(--gold);color:var(--gold)}
 
@@ -255,7 +260,7 @@ nav{top:var(--bh)}.timer-banner{transition:transform .3s}.timer-banner .ucheck{f
     <div class="price-box"><div class="price-label">⚡ Limited time offer</div>
       <div class="price-row"><span class="price-now">Rs 3,000</span><span class="price-old">Rs 4,500</span><span class="price-save">33% OFF</span></div>
       <div class="webnote">+ Rs 100 extra off when you order on this website<span class="ur">ہماری ویب سائٹ سے آرڈر کریں اور مزید 100 روپے کم ادا کریں</span></div></div>
-    <div class="hero-btns"><a href="#order" class="btn-gold">Order now</a><a href="#collection" class="btn-ghost">View collection</a></div>
+    <div class="hero-btns"><a href="#order" class="btn-gold">Order now</a><a href="#collection" class="btn-ghost">View collection</a><a id="heroWa" class="btn-wa" target="_blank" rel="noopener">💬 WhatsApp پر آرڈر کریں</a></div>
   </div>
   <div class="hero-img reveal"><div class="img-badge">LIMITED OFFER</div><img id="heroImg" alt="Aviator Gold Edition Sunglasses"></div>
 </div></section>
@@ -325,7 +330,7 @@ nav{top:var(--bh)}.timer-banner{transition:transform .3s}.timer-banner .ucheck{f
   </div>
   <div class="footer-bottom"><p>© 2026 Climax Fashion Zone. All rights reserved.</p><p>Made with ❤️ in Kashmir 🇵🇰</p></div>
 </footer>
-<a id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp. Website orders get Rs 100 extra off.">💬</a>
+<a id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp. Website orders get Rs 100 extra off.">💬<span class="wa-float-label">WhatsApp</span></a>
 
 <script>
 /* ============ STORE SETTINGS ============ */
@@ -416,6 +421,9 @@ total();
 $("#waBtn").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
 $("#waFloat").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
 $("#fWa").href=wa("");
+$("#heroWa").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
+/* Meta Pixel: record every WhatsApp click as a Contact event */
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;try{if(window.fbq)fbq("track","Contact",{content_name:"WhatsApp",content_category:a.id||"wa_link"})}catch(_){}},true);
 $("#mailBtn").href="mailto:"+EMAIL+"?subject=Sunglasses order&body=Name:%0AAddress:%0APhone:";
 $("#fMail").href="mailto:"+EMAIL;$("#fMail").textContent=EMAIL;
 const tb=document.querySelector(".timer-banner"),setBh=()=>document.documentElement.style.setProperty("--bh",tb.offsetHeight+"px");setBh();addEventListener("resize",setBh);
