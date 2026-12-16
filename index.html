@@ -10,8 +10,9 @@ if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
 n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;
 s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}
 (window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1667031214865702');
-fbq('track', 'PageView');
+window.CFZ_TEST=/[?&]test=1\b/.test(location.search);
+if(!window.CFZ_TEST){fbq('init', '1667031214865702');
+fbq('track', 'PageView');}
 </script>
 <noscript><img height="1" width="1" style="display:none"
 src="https://www.facebook.com/tr?id=1667031214865702&ev=PageView&noscript=1"
@@ -404,7 +405,7 @@ $("#oform").addEventListener("submit",async e=>{
   btn.disabled=false;btn.textContent="Place order";
   $("#oform").hidden=true;$("#odone").hidden=false;
   if(sent){
-    try{if(window.fbq)fbq('track','Purchase',{value:tot,currency:'PKR',content_name:p.name,num_items:qty})}catch(_){}
+    try{if(window.fbq&&!window.CFZ_TEST)fbq('track','Purchase',{value:tot,currency:'PKR',content_name:p.name,num_items:qty})}catch(_){}
     $("#odt").textContent="Thank you, your order is placed";
     $("#odm").textContent="Thank you, "+order.name+". We have received your order for "+qty+" x "+p.name+". Total "+money(tot)+", cash on delivery with free home delivery. We will contact you on "+order.phone+" to confirm.";
   }else{
@@ -421,7 +422,7 @@ $("#waFloat").href=wa("Hello! I would like to order sunglasses from Climax Fashi
 $("#fWa").href=wa("");
 $("#heroWa").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
 /* Meta Pixel: record every WhatsApp click as a Contact event */
-document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;try{if(window.fbq)fbq("track","Contact",{content_name:"WhatsApp",content_category:a.id||"wa_link"})}catch(_){}},true);
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(!a)return;try{if(window.fbq&&!window.CFZ_TEST)fbq("track","Contact",{content_name:"WhatsApp",content_category:a.id||"wa_link"})}catch(_){}},true);
 $("#mailBtn").href="mailto:"+EMAIL+"?subject=Sunglasses order&body=Name:%0AAddress:%0APhone:";
 $("#fMail").href="mailto:"+EMAIL;$("#fMail").textContent=EMAIL;
 const tb=document.querySelector(".timer-banner"),setBh=()=>document.documentElement.style.setProperty("--bh",tb.offsetHeight+"px");setBh();addEventListener("resize",setBh);
