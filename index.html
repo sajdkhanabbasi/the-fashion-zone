@@ -361,7 +361,7 @@ const pct=p=>Math.round(100-p.price/p.oldPrice*100);
 const unit=p=>p.price;
 
 /* ============ RENDER ============ */
-$("#heroImg").src=IMG[PRODUCTS[0].images[0]];
+$("#heroImg").src=IMG[PRODUCTS[0].images[0]];(function(){const h=$("#heroImg"),L=["glasses1","glasses2","glasses4"].filter(k=>IMG[k]);if(L.length<2)return;h.style.transition="opacity .5s";const w=h.parentNode,d=document.createElement("div");d.style.cssText="display:flex;gap:7px;justify-content:center;margin-top:12px";const dots=L.map((k,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Photo "+(i+1));b.style.cssText="width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#555;cursor:pointer";b.onclick=()=>{show(i);start()};d.appendChild(b);return b});w.appendChild(d);let i=0,t;const show=n=>{i=n;h.style.opacity=0;setTimeout(()=>{h.src=IMG[L[i]];h.style.opacity=1},300);dots.forEach((b,j)=>b.style.background=j===i?"#C9A84C":"#555")},start=()=>{clearInterval(t);t=setInterval(()=>show((i+1)%L.length),3500)};show(0);start()})();
 $("#marquee").innerHTML=["Cash on delivery","Rs 2,600 only","Delivery all over Pakistan","Easy ordering","Premium sunglasses"].concat(["Cash on delivery","Rs 2,600 only","Delivery all over Pakistan","Easy ordering","Premium sunglasses"]).map(t=>"<span>"+t+"</span><span style='color:rgba(201,168,76,0.3)'>◆</span>").join("");
 
 $("#prodGrid").innerHTML=PRODUCTS.map((p,i)=>`<article class="pcard reveal">
