@@ -235,6 +235,7 @@ nav{top:var(--bh)}.timer-banner{transition:transform .3s}.timer-banner .ucheck{f
 #oform{scroll-margin-top:110px}
 .timer-banner .fhd{font-size:1.15rem;font-weight:800;letter-spacing:0.12em;margin-bottom:4px}
 @media(max-width:600px){.timer-banner .fhd{font-size:0.95rem;letter-spacing:0.06em}}
+@media(max-width:700px){.hero{min-height:0;align-items:flex-start;padding:calc(var(--bh) + 62px) 16px 28px}.hero-inner{gap:12px}.hero-img img{height:200px;object-fit:cover}.hero-text .eyebrow,.hero-text>p{display:none}.hero-text h1{font-size:2.1rem;margin-bottom:10px}.hero-text h1 br{display:none}.hero-text h1 em{margin:0 .22em}.hero-text .price-box{margin-bottom:12px}.hero-btns{margin-top:0}}
 </style>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zuls2h7swg");</script>
 </head>
@@ -361,7 +362,7 @@ const pct=p=>Math.round(100-p.price/p.oldPrice*100);
 const unit=p=>p.price;
 
 /* ============ RENDER ============ */
-$("#heroImg").src=IMG[PRODUCTS[0].images[0]];(function(){const h=$("#heroImg"),L=["glasses1","glasses2","glasses4"].filter(k=>IMG[k]);if(L.length<2)return;h.style.transition="opacity .5s";const w=h.parentNode,d=document.createElement("div");d.style.cssText="display:flex;gap:7px;justify-content:center;margin-top:12px";const dots=L.map((k,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Photo "+(i+1));b.style.cssText="width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#555;cursor:pointer";b.onclick=()=>{show(i);start()};d.appendChild(b);return b});w.appendChild(d);let i=0,t;const show=n=>{i=n;h.style.opacity=0;setTimeout(()=>{h.src=IMG[L[i]];h.style.opacity=1},300);dots.forEach((b,j)=>b.style.background=j===i?"#C9A84C":"#555")},start=()=>{clearInterval(t);t=setInterval(()=>show((i+1)%L.length),3500)};show(0);start()})();
+$("#heroImg").src=IMG["glasses2"]||IMG[PRODUCTS[0].images[0]];(function(){const h=$("#heroImg"),L=["glasses2","glasses4","glasses1"].filter(k=>IMG[k]);if(L.length<2)return;h.style.transition="opacity .5s";const w=h.parentNode,d=document.createElement("div");d.style.cssText="display:flex;gap:7px;justify-content:center;margin-top:12px";const dots=L.map((k,i)=>{const b=document.createElement("button");b.type="button";b.setAttribute("aria-label","Photo "+(i+1));b.style.cssText="width:9px;height:9px;border-radius:50%;border:0;padding:0;background:#555;cursor:pointer";b.onclick=()=>{show(i);start()};d.appendChild(b);return b});w.appendChild(d);let i=0,t;const show=n=>{i=n;h.style.opacity=0;setTimeout(()=>{h.src=IMG[L[i]];h.style.opacity=1},300);dots.forEach((b,j)=>b.style.background=j===i?"#C9A84C":"#555")},start=()=>{clearInterval(t);t=setInterval(()=>show((i+1)%L.length),3500)};show(0);start()})();
 $("#marquee").innerHTML=["Cash on delivery","Rs 2,600 only","Delivery all over Pakistan","Easy ordering","Premium sunglasses"].concat(["Cash on delivery","Rs 2,600 only","Delivery all over Pakistan","Easy ordering","Premium sunglasses"]).map(t=>"<span>"+t+"</span><span style='color:rgba(201,168,76,0.3)'>◆</span>").join("");
 
 $("#prodGrid").innerHTML=PRODUCTS.map((p,i)=>`<article class="pcard reveal">
