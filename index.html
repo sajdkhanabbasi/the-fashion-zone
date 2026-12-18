@@ -244,7 +244,7 @@ nav{top:var(--bh)}.timer-banner{transition:transform .3s}.timer-banner .ucheck{f
 .h2-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
 .h2-pill{display:inline-block;border:1px solid var(--gold);background:#000;color:var(--gold-lt);font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 18px;border-radius:30px;margin-bottom:18px}
 .h2 h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.3rem,7vw,4.4rem);font-weight:700;line-height:1.05;margin-bottom:14px}
-.h2 h1 em{font-style:italic;color:var(--gold-lt);margin-left:.2em}
+.h2 h1 em{font-style:italic;color:var(--gold-lt)}
 .h2 p{color:rgba(255,255,255,.85);max-width:560px;margin:0 auto 16px;line-height:1.6}
 .h2 .price-box{margin:0 auto 18px;display:inline-block}
 .h2-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
@@ -280,7 +280,48 @@ nav{top:var(--bh)}.timer-banner{transition:transform .3s}.timer-banner .ucheck{f
 .pm-info ul{margin:12px 0 16px 18px;color:rgba(255,255,255,.8);line-height:1.8;font-size:.92rem}
 .pm-order{width:100%;justify-content:center;border:0;cursor:pointer}
 .pm-note{text-align:center;font-size:.78rem;color:var(--gold-lt);margin-top:12px}
-@media(max-width:700px){.h2{padding:calc(var(--bh,70px) + 56px) 16px 26px}.h2-pill{margin-bottom:12px}.h2 h1{font-size:2.2rem;margin-bottom:10px}.h2 h1 br{display:none}.h2 p{display:none}.h2 .price-box{margin-bottom:14px}.h2-btns{margin-bottom:14px}.h2-btns .btn-ghost,.h2-btns .btn-wa{display:none}.h2-trust{font-size:.62rem;gap:6px 14px}}
+@media(max-width:700px){.h2 h1 em{margin-left:.2em}.h2{padding:calc(var(--bh,70px) + 56px) 16px 26px}.h2-pill{margin-bottom:12px}.h2 h1{font-size:2.2rem;margin-bottom:10px}.h2 h1 br{display:none}.h2 p{display:none}.h2 .price-box{margin-bottom:14px}.h2-btns{margin-bottom:14px}.h2-btns .btn-ghost,.h2-btns .btn-wa{display:none}.h2-trust{font-size:.62rem;gap:6px 14px}}
+
+/* ===== v2 ===== */
+.h2-in{max-width:1100px}
+@media(min-width:900px){.h2{padding-top:calc(var(--bh,70px) + 110px);padding-bottom:70px}}
+.h2-pics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:112px;margin:0 auto 16px}
+.h2-pic{border-radius:8px;overflow:hidden;border:1px solid var(--border);background:#1a1a1a}
+.h2-pic img{width:100%;height:100%;object-fit:cover;display:block}
+@media(min-width:900px){
+ .h2g{display:grid;grid-template-columns:1.05fr 1fr;grid-template-areas:"head pics" "body pics";column-gap:48px;align-items:center;text-align:left}
+ .h2-head{grid-area:head;align-self:end}.h2-body{grid-area:body;align-self:start}
+ .h2-head p{margin-left:0}.h2 .price-box{margin-left:0}.h2-btns,.h2-trust{justify-content:flex-start}
+ .h2-pics{grid-area:pics;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;height:460px;margin:0}
+ .h2-pic:first-child{grid-row:1/3}
+}
+.sg-sw{display:flex;gap:7px;align-items:center}
+.sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(255,255,255,.35);padding:0;cursor:pointer}
+.sw.on{box-shadow:0 0 0 2px var(--black),0 0 0 3px var(--gold)}
+.sw.hide{display:none}
+.sg-col{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.pm-sw{display:flex;gap:10px;align-items:center;margin:10px 0 4px;flex-wrap:wrap}
+.pm-sw span{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.pm-sw .sw{width:28px;height:28px}
+.how-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:28px}
+@media(min-width:760px){.how-grid{grid-template-columns:repeat(3,1fr)}}
+.how-step{background:var(--black);border:1px solid var(--border);border-radius:8px;padding:22px 20px}
+.how-n{width:38px;height:38px;border-radius:50%;background:var(--gold);color:#000;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.how-step h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:8px}
+.how-step p{color:rgba(255,255,255,.75);line-height:1.6;font-size:.92rem}
+.how-step .ur,.faq .ur{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;direction:rtl;line-height:2.1;color:var(--gold-lt);margin-top:8px}
+.faq details{border:1px solid var(--border);border-radius:6px;padding:14px 16px;margin-bottom:10px;background:var(--black)}
+.faq summary{cursor:pointer;font-weight:600}
+.faq details p{margin-top:10px;color:rgba(255,255,255,.75);line-height:1.6;font-size:.92rem}
+.sbar{display:none}
+@media(max-width:700px){
+ .sbar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:900;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(10,10,10,.96);border-top:1px solid var(--border)}
+ .sbar a{flex:1;text-align:center;padding:13px 8px;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border-radius:3px}
+ .sb-o{background:var(--gold);color:#000}.sb-w{background:#25D366;color:#fff}
+ .wa-float{display:none!important}
+ body{padding-bottom:64px}
+ .h2-pics{height:104px}
+}
 </style>
 <script type="text/javascript">(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zuls2h7swg");</script>
 </head>
@@ -291,28 +332,48 @@ nav{top:var(--bh)}.timer-banner{transition:transform .3s}.timer-banner .ucheck{f
 
 <nav id="navbar"><div class="nav-inner">
   <a href="#" class="logo">Climax <span>Fashion</span> Zone</a>
-  <ul class="nav-links"><li><a href="#collection">Collection</a></li><li><a href="#features">Why us</a></li><li><a href="#order">Order now</a></li></ul>
+  <ul class="nav-links"><li><a href="#collection">Collection</a></li><li><a href="#how">How it works</a></li><li><a href="#features">Why us</a></li><li><a href="#order">Order now</a></li></ul>
   <a href="#order" class="nav-wa">Order now</a>
   <div class="hamburger" id="burger" role="button" tabindex="0" aria-label="Menu"><span></span><span></span><span></span></div>
 </div></nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#collection">Collection</a><a href="#features">Why us</a><a href="#order" style="color:var(--gold)">Order now</a>
+  <a href="#collection">Collection</a><a href="#how">How it works</a><a href="#features">Why us</a><a href="#order" style="color:var(--gold)">Order now</a>
 </div>
 
-<section class="h2"><div class="h2-bg" id="h2bg"></div><div class="h2-in">
-  <div class="h2-pill">Premium Sunglasses</div>
-  <h1>Look sharp,<br><em>every single day.</em></h1>
-  <p>Classic aviator sunglasses in gold and silver. Free home delivery all over Pakistan and cash on delivery.</p>
-  <div class="price-box"><div class="price-label">⚡ Limited time offer</div>
-    <div class="price-row" style="justify-content:center"><span class="price-now">Rs 2,600</span><span class="price-old">Rs 3,000</span><span class="price-save">13% OFF</span></div></div>
-  <div class="h2-btns"><a href="#collection" class="btn-gold">Shop now &rarr;</a><a href="#collection" class="btn-ghost">Explore collection</a><a id="heroWa" class="btn-wa" target="_blank" rel="noopener">💬 WhatsApp پر آرڈر کریں</a></div>
-  <div class="h2-trust"><span>💵 Cash on delivery</span><span>🚚 Free home delivery</span><span>📦 Check first, then pay</span></div>
+<section class="h2"><div class="h2-in h2g">
+  <div class="h2-head">
+    <div class="h2-pill">Premium Sunglasses</div>
+    <h1>Look sharp,<br><em>every single day.</em></h1>
+    <p>Classic aviator sunglasses in gold, silver, black and brown. Free home delivery all over Pakistan and cash on delivery.</p>
+  </div>
+  <div class="h2-pics" id="h2pics"></div>
+  <div class="h2-body">
+    <div class="price-box"><div class="price-label">⚡ Limited time offer</div>
+      <div class="price-row" style="justify-content:center"><span class="price-now">Rs 2,600</span><span class="price-old">Rs 3,000</span><span class="price-save">13% OFF</span></div></div>
+    <div class="h2-btns"><a href="#collection" class="btn-gold">Shop now &rarr;</a><a href="#order" class="btn-ghost">Order now</a><a id="heroWa" class="btn-wa" target="_blank" rel="noopener">💬 WhatsApp پر آرڈر کریں</a></div>
+    <div class="h2-trust"><span>💵 Cash on delivery</span><span>🚚 Free home delivery</span><span>📦 Check first, then pay</span></div>
+  </div>
 </div></section>
 <section class="trust-sec" style="padding:20px 16px 0"><div class="trust"><p>📦 <b>پہلے چیک، پھر پیمنٹ:</b> پارسل کھولیں، چشمہ اچھی طرح چیک کریں، پسند آئے تو ہی پیمنٹ کریں۔</p><p>🔄 <b>10 دن کی واپسی:</b> اگر 10 دن کے اندر بھی لگے کہ چشمہ ٹھیک نہیں تو واپس کریں۔ صرف ڈیلیوری چارجز رکھے جائیں گے، باقی رقم واپس کر دی جائے گی۔</p></div></section>
 
 <div class="marquee-wrap"><div class="marquee-track" id="marquee"></div></div>
 
 <div class="gallery-wrap" id="collection"><div class="gallery-inner" id="prodGrid"></div></div>
+
+<div class="gallery-wrap" id="how"><div class="gallery-inner">
+  <div class="sec-label reveal">How it works</div>
+  <div class="sec-title reveal">Order in three easy steps</div>
+  <div class="how-grid">
+    <div class="how-step reveal"><div class="how-n">1</div><h3>Choose and order</h3><p>Pick your sunglasses and fill in a short order form. No advance payment.</p><p class="ur">اپنا چشمہ چنیں اور چھوٹا سا فارم بھریں۔ پیشگی پیمنٹ کوئی نہیں۔</p></div>
+    <div class="how-step reveal"><div class="how-n">2</div><h3>We confirm by phone</h3><p>We call you to confirm your address, then send your parcel with free home delivery.</p><p class="ur">ہم فون پر آرڈر کی تصدیق کرتے ہیں اور مفت ہوم ڈیلیوری بھیجتے ہیں۔</p></div>
+    <div class="how-step reveal"><div class="how-n">3</div><h3>Check, then pay</h3><p>Open the parcel at your door, check the glasses, and pay cash only if you like them.</p><p class="ur">پارسل کھولیں، چشمہ چیک کریں، پسند آئے تو ہی پیمنٹ کریں۔</p></div>
+  </div>
+  <div class="faq reveal">
+    <details><summary>Is delivery really free?</summary><p>Yes. Home delivery is free all over Pakistan on every order.</p></details>
+    <details><summary>When do I pay?</summary><p>You pay cash on delivery, after you have opened the parcel and checked the glasses.</p></details>
+    <details><summary>What if I do not like them?</summary><p>You can return them within 10 days. Only the delivery charges are kept and the rest of your money is returned. Message us on WhatsApp and we will arrange it.</p><p class="ur">10 دن کے اندر واپس کر سکتے ہیں۔ صرف ڈیلیوری چارجز رکھے جائیں گے، باقی رقم واپس۔</p></details>
+  </div>
+</div></div>
 
 <div class="gallery-wrap" id="features"><div class="gallery-inner">
   <div class="sec-label reveal">Why Climax Fashion Zone?</div>
@@ -365,9 +426,10 @@ nav{top:var(--bh)}.timer-banner{transition:transform .3s}.timer-banner .ucheck{f
 </footer>
 <div class="pm-ov" id="pmOv" hidden><div class="pm-box" role="dialog" aria-modal="true"><button type="button" class="pm-x" id="pmX" aria-label="Close">&#10005;</button>
   <div class="pm-main"><img id="pmImg" alt=""></div><div class="pm-th" id="pmTh"></div>
-  <div class="pm-info"><h3 id="pmName"></h3><div class="price-row" id="pmPrice"></div><ul id="pmList"></ul>
+  <div class="pm-info"><h3 id="pmName"></h3><div class="price-row" id="pmPrice"></div><div class="pm-sw" id="pmSw"></div><ul id="pmList"></ul>
   <button type="button" class="btn-gold pm-order" id="pmOrder">Order now</button>
   <p class="pm-note">📦 پہلے چیک، پھر پیمنٹ &nbsp;|&nbsp; 🚚 Free home delivery &nbsp;|&nbsp; 🔄 10-day return</p></div></div></div>
+<div class="sbar" id="sbar"><a href="#order" class="sb-o">Order now</a><a id="sbWa" class="sb-w" target="_blank" rel="noopener">💬 WhatsApp</a></div>
 <a id="waFloat" class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">💬<span class="wa-float-label">WhatsApp</span></a>
 
 <script>
@@ -385,36 +447,36 @@ const IMG={"glasses2": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDA
 /* ============ PRODUCTS ============
    To add a product, copy one block, paste it after the last one (keep the comma) and edit it. */
 const PRODUCTS=[
-  {cat:"Aviator",short:"Aviator Gold Frame",name:"Aviator Gold Edition Sunglasses",price:2600,oldPrice:3000,badge:"Limited offer",
+  {cat:"Aviator",short:"Aviator Gold Frame",fam:"av",col:"#C9A84C",cn:"Gold",name:"Aviator Gold Edition Sunglasses",price:2600,oldPrice:3000,badge:"Limited offer",
    desc:["Gold-tone metal frame","Classic aviator shape that suits most faces","Comfortable nose pads, lightweight","Green or dark lenses. Tell us your choice in the order note."],
    images:["images/aviator-gold-1.webp","images/aviator-gold-2.jpg"],
    fb:["glasses9","glasses2","glasses3","glasses4","glasses5","glasses6"]},
-  {cat:"Aviator",short:"Aviator Silver Frame",name:"Aviator Silver Edition Sunglasses",price:2600,oldPrice:3000,badge:"New",
+  {cat:"Aviator",short:"Aviator Silver Frame",fam:"av",col:"#C8C8C8",cn:"Silver",name:"Aviator Silver Edition Sunglasses",price:2600,oldPrice:3000,badge:"New",
    desc:["Silver-tone metal frame","Classic aviator shape that suits most faces","Comfortable nose pads, lightweight","Green or dark lenses. Tell us your choice in the order note."],
    images:["images/aviator-silver-1.jpg","images/aviator-silver-2.jpg"],
    fb:["silver1","glasses8","silver2"]},
-  {cat:"Aviator",short:"Aviator Black Frame",name:"Aviator Black Edition Sunglasses",price:2600,badge:"New",
+  {cat:"Aviator",short:"Aviator Black Frame",fam:"av",col:"#1c1c1c",cn:"Black",name:"Aviator Black Edition Sunglasses",price:2600,badge:"New",
    desc:["Metal frame with a classic aviator shape", "Comfortable nose pads, lightweight", "Lenses that cut glare", "Free home delivery, cash on delivery"],
    images:["images/aviator-black-1.webp", "images/aviator-black-2.jpg"]},
-  {cat:"Aviator",short:"Aviator Brown Frame",name:"Aviator Brown Edition Sunglasses",price:2400,badge:"New",
+  {cat:"Aviator",short:"Aviator Brown Frame",fam:"av",col:"#7a4a21",cn:"Brown",name:"Aviator Brown Edition Sunglasses",price:2400,badge:"New",
    desc:["Metal frame with a classic aviator shape", "Comfortable nose pads, lightweight", "Lenses that cut glare", "Free home delivery, cash on delivery"],
    images:["images/aviator-brown-1.jpg", "images/aviator-brown-2.jpg"]},
-  {cat:"Series2",short:"Series 2 Gold Frame",name:"Aviator Series 2 Gold Sunglasses",price:2900,badge:"New",
+  {cat:"Series2",short:"Series 2 Gold Frame",fam:"s2",col:"#C9A84C",cn:"Gold",name:"Aviator Series 2 Gold Sunglasses",price:2900,badge:"New",
    desc:["Metal frame with a classic aviator shape", "Comfortable nose pads, lightweight", "Lenses that cut glare", "Free home delivery, cash on delivery"],
    images:["images/series2-gold-1.jpg", "images/series2-gold-2.jpg"]},
-  {cat:"Series2",short:"Series 2 Silver Frame",name:"Aviator Series 2 Silver Sunglasses",price:2900,badge:"New",
+  {cat:"Series2",short:"Series 2 Silver Frame",fam:"s2",col:"#C8C8C8",cn:"Silver",name:"Aviator Series 2 Silver Sunglasses",price:2900,badge:"New",
    desc:["Metal frame with a classic aviator shape", "Comfortable nose pads, lightweight", "Lenses that cut glare", "Free home delivery, cash on delivery"],
    images:["images/series2-silver-1.jpg", "images/series2-silver-2.jpg"]},
-  {cat:"Series2",short:"Series 2 Black Frame",name:"Aviator Series 2 Black Sunglasses",price:2900,badge:"New",
+  {cat:"Series2",short:"Series 2 Black Frame",fam:"s2",col:"#1c1c1c",cn:"Black",name:"Aviator Series 2 Black Sunglasses",price:2900,badge:"New",
    desc:["Metal frame with a classic aviator shape", "Comfortable nose pads, lightweight", "Lenses that cut glare", "Free home delivery, cash on delivery"],
    images:["images/series2-black-1.jpg", "images/series2-black-2.jpg"]},
-  {cat:"Cheetah",short:"Cheetah Magic Gold",name:"Cheetah Magic Gold Sunglasses",price:1500,badge:"New",
+  {cat:"Cheetah",short:"Cheetah Magic Gold",fam:"ch",col:"#C9A84C",cn:"Gold",name:"Cheetah Magic Gold Sunglasses",price:1500,badge:"New",
    desc:["Light metal frame", "Stylish look for everyday wear", "Comfortable and easy to carry", "Free home delivery, cash on delivery"],
    images:["images/cheetah-gold-1.jpg", "images/cheetah-gold-2.jpg"]},
-  {cat:"Cheetah",short:"Cheetah Magic Silver",name:"Cheetah Magic Silver Sunglasses",price:1500,badge:"New",
+  {cat:"Cheetah",short:"Cheetah Magic Silver",fam:"ch",col:"#C8C8C8",cn:"Silver",name:"Cheetah Magic Silver Sunglasses",price:1500,badge:"New",
    desc:["Light metal frame", "Stylish look for everyday wear", "Comfortable and easy to carry", "Free home delivery, cash on delivery"],
    images:["images/cheetah-silver-1.jpg", "images/cheetah-silver-2.jpg"]},
-  {cat:"Wayfarer",short:"Wayfarer Black Frame",name:"Wayfarer Black Sunglasses",price:2600,oldPrice:3000,badge:"New",
+  {cat:"Wayfarer",short:"Wayfarer Black Frame",fam:"wf",col:"#1c1c1c",cn:"Black",name:"Wayfarer Black Sunglasses",price:2600,oldPrice:3000,badge:"New",
    desc:["Glossy black Wayfarer-style frame","Dark green lenses that cut glare","Metal accents on the temples","Lightweight and comfortable for all-day wear"],
    images:["wayfarer"]}
 ];
@@ -426,19 +488,21 @@ const wa=t=>"https://wa.me/"+WA_NUMBER+(t?"?text="+encodeURIComponent(t):"");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pct=p=>p.oldPrice?Math.round(100-p.price/p.oldPrice*100):0;
 const src=k=>IMG[k]||k;
-function imgFail(i){const p=PRODUCTS[i];if(p.hidden)return;if(p.fb&&!p.usedFb){p.usedFb=true;p.images=p.fb;const im=document.querySelector('.sg-card[data-open="'+i+'"] img');if(im)im.src=src(p.images[0]);return}p.hidden=true;const c=document.querySelector('.sg-card[data-open="'+i+'"]');if(c)c.style.display="none";const o=document.querySelector('#op-prod option[value="'+i+'"]');if(o)o.remove();document.querySelectorAll(".sg-sec").forEach(x=>{x.style.display=[...x.querySelectorAll(".sg-card")].every(k=>k.style.display==="none")?"none":""})}
+function imgFail(i){const p=PRODUCTS[i];if(p.hidden)return;if(p.fb&&!p.usedFb){p.usedFb=true;p.images=p.fb;const im=document.querySelector('.sg-card[data-open="'+i+'"] img');if(im)im.src=src(p.images[0]);return}p.hidden=true;document.querySelectorAll('[data-sw-i="'+i+'"]').forEach(x=>x.classList.add("hide"));const c=document.querySelector('.sg-card[data-open="'+i+'"]');if(c)c.style.display="none";const o=document.querySelector('#op-prod option[value="'+i+'"]');if(o)o.remove();document.querySelectorAll(".sg-sec").forEach(x=>{x.style.display=[...x.querySelectorAll(".sg-card")].every(k=>k.style.display==="none")?"none":""})}
 const unit=p=>p.price;
 
 /* ============ RENDER ============ */
-(function(){const k=IMG["glasses2"]||IMG["glasses9"];if(k)$("#h2bg").style.backgroundImage="url("+k+")"})();
+(function(){const L=[["images/aviator-gold-1.webp","glasses9"],["images/aviator-gold-2.jpg","glasses4"],["images/aviator-silver-1.jpg","silver1"]];$("#h2pics").innerHTML=L.map(x=>`<div class="h2-pic"><img src="${x[0]}" alt="Sunglasses" onerror="this.onerror=null;this.src=IMG['${x[1]}']"></div>`).join("")})();
 $("#marquee").innerHTML=["Cash on delivery","Rs 2,600 only","Delivery all over Pakistan","Easy ordering","Premium sunglasses"].concat(["Cash on delivery","Rs 2,600 only","Delivery all over Pakistan","Easy ordering","Premium sunglasses"]).map(t=>"<span>"+t+"</span><span style='color:rgba(201,168,76,0.3)'>◆</span>").join("");
 
-const CATS=[["Aviator","Aviator Sunglasses","Classic metal aviators in gold and silver."],["Series2","Aviator Series 2","Slim metal aviators with a refined look."],["Cheetah","Cheetah Magic","Light, stylish and easy on the pocket."],["Wayfarer","Wayfarer Sunglasses","Bold black frames for everyday wear."]];
+const swatches=(cur,attr)=>PRODUCTS.map((q,j)=>q.fam===PRODUCTS[cur].fam&&PRODUCTS.filter(z=>z.fam===q.fam).length>1?`<button type="button" ${attr}="${j}" data-sw-i="${j}" class="sw${j===cur?" on":""}${q.hidden?" hide":""}" style="background:${q.col}" aria-label="${q.cn}" title="${q.cn}"></button>`:"").join("");
+const CATS=[["Aviator","Aviator Sunglasses","Classic metal aviators in gold, silver, black and brown."],["Series2","Aviator Series 2","Slim metal aviators with a refined look."],["Cheetah","Cheetah Magic","Light, stylish and easy on the pocket."],["Wayfarer","Wayfarer Sunglasses","Bold black frames for everyday wear."]];
 $("#prodGrid").innerHTML=CATS.map(c=>{const L=PRODUCTS.map((p,i)=>[p,i]).filter(x=>x[0].cat===c[0]);if(!L.length)return"";
  return `<section class="sg-sec"><div class="sg-head reveal"><div><h2>${c[1]}</h2><p>${c[2]} All Rs 2,600, free home delivery.</p></div></div><div class="sg-grid">`+
- L.map(([p,i])=>`<article class="sg-card reveal" data-open="${i}"><div class="sg-img"><div class="img-badge">${esc(p.badge)}</div><img src="${src(p.images[0])}" alt="${esc(p.name)}" loading="lazy" onerror="imgFail(${i})"></div><div class="sg-body"><div class="sg-name">${esc(p.short)}</div><div class="sg-price"><b>${money(p.price)}</b>${p.oldPrice?`<s>${money(p.oldPrice)}</s>`:""}</div><button type="button" class="sg-btn" data-open="${i}">BUY NOW</button></div></article>`).join("")+`</div></section>`}).join("");
+ L.map(([p,i])=>`<article class="sg-card reveal" data-open="${i}"><div class="sg-img"><div class="img-badge">${esc(p.badge)}</div><img src="${src(p.images[0])}" alt="${esc(p.name)}" loading="lazy" onerror="imgFail(${i})"></div><div class="sg-body"><div class="sg-name">${esc(p.short)}</div><div class="sg-sw">${swatches(i,"data-open")}</div><div class="sg-price"><b>${money(p.price)}</b>${p.oldPrice?`<s>${money(p.oldPrice)}</s>`:""}</div><button type="button" class="sg-btn" data-open="${i}">BUY NOW</button></div></article>`).join("")+`</div></section>`}).join("");
 let pmI=0;
 function openP(i){pmI=i;const p=PRODUCTS[i];$("#pmName").textContent=p.name;$("#pmPrice").innerHTML=`<span class="price-now">${money(p.price)}</span>${p.oldPrice?`<span class="price-old">${money(p.oldPrice)}</span><span class="price-save">${pct(p)}% OFF</span>`:""}`;
+ {const sw=swatches(i,"data-sw");$("#pmSw").innerHTML=sw?"<span>Colour: "+p.cn+"</span>"+sw:""}
  $("#pmList").innerHTML=p.desc.map(d=>"<li>"+esc(d)+"</li>").join("");
  $("#pmImg").src=src(p.images[0]);$("#pmImg").alt=p.name;
  $("#pmTh").innerHTML=p.images.length>1?p.images.map((k,j)=>`<button type="button" data-k="${k}" aria-label="Photo ${j+1}" ${j==0?'aria-current="true"':''}><img src="${src(k)}" alt="" onerror="this.parentNode.remove()"></button>`).join(""):"";
@@ -450,6 +514,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeP()});
 document.addEventListener("click",e=>{
   const t=e.target.closest("#pmTh button");
   if(t){$("#pmImg").src=src(t.dataset.k);t.parentNode.querySelectorAll("button").forEach(b=>b.removeAttribute("aria-current"));t.setAttribute("aria-current","true");return}
+  const sw=e.target.closest("[data-sw]");
+  if(sw){openP(+sw.dataset.sw);return}
   const c=e.target.closest("[data-open]");
   if(c){openP(+c.dataset.open);return}
   if(e.target.id==="pmX"||e.target.id==="pmOv"){closeP();return}
@@ -494,6 +560,7 @@ $("#oform").addEventListener("submit",async e=>{
 /* ============ LINKS & PAGE BEHAVIOUR ============ */
 total();
 $("#waBtn").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
+$("#sbWa").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
 $("#waFloat").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
 $("#fWa").href=wa("");
 $("#heroWa").href=wa("Hello! I would like to order sunglasses from Climax Fashion Zone.");
